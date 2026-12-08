@@ -1,0 +1,21 @@
+{
+  "services": {
+    "local_ui": {
+      "ports": [
+        {
+          "target": 80,
+          "published": "8080",
+          "host_ip": "127.0.0.1"
+        }
+      ]
+    },
+    "preview": {
+      "ports": [
+        {
+          "target": 80,
+          "published": "8090"
+        }
+      ]
+    }
+  }
+}
