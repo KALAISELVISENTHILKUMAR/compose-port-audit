@@ -7,8 +7,17 @@ import sys
 import ipaddress
 
 
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"Duplicate JSON property: {key}")
+        result[key] = value
+    return result
+
+
 def inspect(data):
-    obj = json.loads(data)
+    obj = json.loads(data, object_pairs_hook=unique_object)
     services = obj.get("services") if isinstance(obj, dict) else None
     if not isinstance(services, dict) or not services:
         raise ValueError("Expected a nonempty services object")
